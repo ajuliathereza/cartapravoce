@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4e9df">
+
+<title>Enquanto nosso beijo não chega...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --paper: #fffaf2;
+    --ink: #493b36;
+    --rose: #b97878;
+    --muted: #8e7770;
+    --background: #f1e5dc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 15% 10%, #fff8ef 0, transparent 40%),
+        linear-gradient(135deg, #f3e7df, #eadbd2);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 820px;
+    margin: auto;
+    padding: 28px 20px 70px;
+}
+
+.kicker {
+    text-align: center;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font: 11px Arial, sans-serif;
+    color: var(--muted);
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    color: #9c6668;
+    font-weight: 400;
+}
+
+.hero {
+    text-align: center;
+    padding: 54px 0 34px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 9vw, 76px);
+    margin: 12px 0;
+}
+
+.hero p {
+    font-size: 20px;
+    color: var(--muted);
+}
+
+.envelope-area {
+    display: grid;
+    place-items: center;
+    padding: 30px 0 48px;
+}
+
+.envelope {
+    position: relative;
+    width: min(310px, 85vw);
+    height: 190px;
+    border: 0;
+    background: transparent;
+    filter: drop-shadow(0 14px 18px #79564b26);
+    transition: transform .3s;
+}
+
+.envelope:hover {
+    transform: translateY(-4px);
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #d8aaa0;
+    border-radius: 5px;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: #e8c4b8;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: #c98f8b;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #a65f66;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.open-hint {
+    font-size: 17px;
+    color: #876c65;
+    text-align: center;
+    margin-top: 4px;
+}
+
+#letter {
+    display: none;
+    animation: rise .8s ease both;
+}
+
+#letter.visible {
+    display: block;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.paper {
+    position: relative;
+    background: var(--paper);
+    padding: clamp(25px, 6vw, 58px);
+    border: 1px solid #e9d9c8;
+    box-shadow: 0 18px 50px #674d3b17;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #eadfd2;
+    pointer-events: none;
+}
+
+.paper-top {
+    text-align: center;
+    color: #b47d78;
+    font-size: 22px;
+}
+
+.paper h2 {
+    text-align: center;
+    font-size: 42px;
+    margin: 8px 0 24px;
+}
+
+.letter-text {
+    font-family: 'Kalam', cursive;
+    font-size: clamp(17px, 2.4vw, 20px);
+    line-height: 1.85;
+    color: #51443e;
+    position: relative;
+}
+
+.letter-text p {
+    margin-bottom: 18px;
+}
+
+.margin-note {
+    font-family: 'Great Vibes', cursive;
+    color: #b47d78;
+    text-align: right;
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    color: #a46e70;
+    font-size: 38px;
+    text-align: right;
+    margin-top: 26px;
+}
+
+.section {
+    padding: 70px 8px 10px;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 42px;
+    margin: 8px 0;
+}
+
+.section p {
+    font-size: 21px;
+    line-height: 1.55;
+    color: #725f58;
+    max-width: 590px;
+    margin: 10px auto;
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 25px auto;
+    max-width: 650px;
+}
+
+.promise {
+    background: #fff9f2b8;
+    border: 1px solid #e6d4c9;
+    padding: 20px 14px;
+    font-family: 'Kalam', cursive;
+    font-size: 19px;
+    color: #705852;
+    min-height: 100px;
+    display: grid;
+    place-items: center;
+}
+
+.photo-note {
+    border: 1px dashed #cba9a0;
+    padding: 25px;
+    max-width: 560px;
+    margin: 25px auto;
+    background: #fff8f2a8;
+    color: #8b716a;
+    font-size: 18px;
+}
+
+.final {
+    padding: 70px 10px 35px;
+    text-align: center;
+}
+
+.final .big {
+    font-size: clamp(40px, 8vw, 65px);
+}
+
+.final p {
+    font-size: 20px;
+    color: #765f58;
+}
+
+.heart {
+    color: #b97878;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.btn {
+    border: 1px solid #c99b91;
+    background: #fff8f1;
+    color: #805e58;
+    padding: 12px 20px;
+    border-radius: 30px;
+    min-height: 44px;
+}
+
+.btn:hover {
+    background: #f5e5dc;
+}
+
+footer {
+    text-align: center;
+    color: #9a8179;
+    font-size: 15px;
+    padding-top: 35px;
+}
+
+@media(max-width: 520px) {
+    .container {
+        padding: 15px 14px 45px;
+    }
+
+    .hero {
+        padding-top: 38px;
+    }
+
+    .promise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .paper {
+        padding: 28px 23px;
+    }
+
+    .paper::before {
+        inset: 7px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<header class="hero">
+    <div class="kicker">
+        uma pequena surpresa pra você
+    </div>
+
+    <h1 class="script">
+        Para você, Moorr
+    </h1>
+
+    <p>
+        Hoje o mundo celebra o dia em que você chegou. ♡
+    </p>
+</header>
+
+<section class="envelope-area">
+
+    <button
+        class="envelope"
+        id="envelope"
+        aria-label="Abrir a carta"
+    >
+        <span class="env-back"></span>
+        <span class="env-flap"></span>
+        <span class="env-front"></span>
+        <span class="seal">♡</span>
+    </button>
+
+    <div class="open-hint" id="hint">
+        Toque no envelope para abrir sua carta
+    </div>
+
+</section>
+
+<section id="letter">
+
+<article class="paper">
+
+    <div class="paper-top">
+        ✧　com todo o amor　✧
+    </div>
+
+    <h2 class="script">
+        Feliz aniversário, mozi!
+    </h2>
+
+    <div class="letter-text">
+
+        <p>
+            Esse dia é especial demais. Você veio pra esse mundo,
+            teve suas experiências na vida, foi forte, enfrentou
+            coisas dificílimas, sorriu, teve alegrias, vitórias e
+            tudo de lindo que são as coisas que você faz.
+        </p>
+
+        <p>
+            Você tem um coração lindo, uma mente maravilhosa,
+            eu amo como você pensa e o jeito que você é!
+            Eu te amo muito.
+        </p>
+
+        <p>
+            E agora a gente se encontrou e estamos vivendo
+            esse amor lindo, delicioso, maravilhoso e forte.
+        </p>
+
+        <p>
+            A cada dia mais eu te amo ainda mais, fico mais
+            apaixonada e esses sentimentos são tão fortes, amor.
+        </p>
+
+        <p>
+            Tão verdadeiros por ti.
+        </p>
+
+        <p>
+            Eu não consigo me conter de alegria.
+        </p>
+
+        <p>
+            Você é a coisa mais bonita que me aconteceu e
+            eu sou muito grata aos céus, ao Criador e ao
+            destino por tudo isso.
+        </p>
+
+        <p>
+            Eu te amo muito.
+        </p>
+
+        <p>
+            Feliz aniversário!
+        </p>
+
+    </div>
+
+    <div class="margin-note">
+        com carinho, hoje e em todos os dias ♡
+    </div>
+
+    <div class="signature">
+        Eu te amo.
+    </div>
+
+</article>
+
+</section>
+
+<section class="section">
+
+    <div class="kicker">
+        não importa a distância
+    </div>
+
+    <h2 class="script">
+        Enquanto nosso beijo não chega...
+    </h2>
+
+    <p>
+        Por enquanto existem quilômetros entre nós,
+        mas também existe esse amor bonito que estamos
+        construindo, um dia de cada vez.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <div class="kicker">
+        nossos próximos capítulos
+    </div>
+
+    <h2 class="script">
+        Ainda temos muitas coisas para viver
+    </h2>
+
+    <div class="promise-grid">
+
+        <div class="promise">
+            ♡ Nosso primeiro encontro
+        </div>
+
+        <div class="promise">
+            ♡ Nosso primeiro beijo
+        </div>
+
+        <div class="promise">
+            ♡ Nossas pequenas aventuras acampar, viajar
+        </div>
+
+        <div class="promise">
+            ♡ Todas as histórias que ainda vamos criar
+        </div>
+
+    </div>
+
+</section>
+
+<section class="final">
+
+    <div class="heart">
+        ✧　♡　✧
+    </div>
+
+    <div class="script big">
+        Feliz vida, meu amor.
+    </div>
+
+    <p>
+        Que sorte a minha ter encontrado você.
+        <br>
+        Com amor, e esses sentimentos fofos e incríveis.
+    </p>
+
+    <div class="script big">
+        Sua pessoa. ♡
+    </div>
+
+    <div class="controls">
+
+        <button class="btn" id="again">
+            Ler a carta novamente
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    feito especialmente para você, Priscila · meu amor  ♡
+</footer>
+
+</main>
+
+<script>
+
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+const hint = document.getElementById('hint');
+
+envelope.addEventListener('click', () => {
+
+    envelope.classList.add('open');
+
+    hint.textContent = 'Uma carta escrita pensando em você...';
+
+    window.setTimeout(() => {
+
+        letter.classList.add('visible');
+
+        letter.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+
+    }, 420);
+
+});
+
+document.getElementById('again').addEventListener('click', () => {
+
+    envelope.classList.remove('open');
+
+    letter.classList.remove('visible');
+
+    hint.textContent = 'Toque no envelope para abrir sua carta';
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+});
+
+</script>
+
+</body>
+</html>
